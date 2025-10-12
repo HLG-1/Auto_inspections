@@ -1,0 +1,182 @@
+services:
+  user_service:
+    build: ./micro_service_user
+    container_name: user_service
+    env_file:
+      - ./micro_service_user/.env
+    volumes:
+      - ./micro_service_user:/app
+      - user_data:/app/logs
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  vehicle_service:
+    build: ./micro_service_vehicle
+    container_name: vehicle_service
+    env_file:
+      - ./micro_service_vehicle/.env
+    volumes:
+      - ./micro_service_vehicle:/app
+      - vehicle_data:/app/logs
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  appointment_service:
+    build: ./micro_service_appointment
+    container_name: appointment_service
+    env_file:
+      - ./micro_service_appointment/.env
+    volumes:
+      - ./micro_service_appointment:/app
+      - appointment_data:/app/logs
+    ports:
+      - "8002:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  inspection_service:
+    build: ./micro_service_inspection
+    container_name: inspection_service
+    env_file:
+      - ./micro_service_inspection/.env
+    volumes:
+      - ./micro_service_inspection:/app
+      - inspection_data:/app/logs
+    ports:
+      - "8003:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  defect_service:
+    build: ./micro_service_defect
+    container_name: defect_service
+    env_file:
+      - ./micro_service_defect/.env
+    volumes:
+      - ./micro_service_defect:/app
+      - defect_data:/app/logs
+    ports:
+      - "8004:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  certificate_service:
+    build: ./micro_service_certificate
+    container_name: certificate_service
+    env_file:
+      - ./micro_service_certificate/.env
+    volumes:
+      - ./micro_service_certificate:/app
+      - certificate_data:/app/logs
+    ports:
+      - "8005:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  payment_service:
+    build: ./micro_service_payment
+    container_name: payment_service
+    env_file:
+      - ./micro_service_payment/.env
+    volumes:
+      - ./micro_service_payment:/app
+      - payment_data:/app/logs
+    ports:
+      - "8006:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  chat_service:
+    build: ./micro_service_chat
+    container_name: chat_service
+    env_file:
+      - ./micro_service_chat/.env
+    volumes:
+      - ./micro_service_chat:/app
+      - chat_data:/app/logs
+    ports:
+      - "8007:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  ocr_service:
+    build: ./micro_service_ocr
+    container_name: ocr_service
+    env_file:
+      - ./micro_service_ocr/.env
+    volumes:
+      - ./micro_service_ocr:/app
+      - ocr_data:/app/logs
+    ports:
+      - "8008:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  settings_service:
+    build: ./micro_service_settings
+    container_name: settings_service
+    env_file:
+      - ./micro_service_settings/.env
+    volumes:
+      - ./micro_service_settings:/app
+      - settings_data:/app/logs
+    ports:
+      - "8009:8000"
+    depends_on:
+      - db
+    networks:
+      - backend_net
+
+  db:
+    image: postgres:15
+    container_name: db_service
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: main_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - backend_net
+
+volumes:
+  user_data:
+  vehicle_data:
+  appointment_data:
+  inspection_data:
+  defect_data:
+  certificate_data:
+  payment_data:
+  chat_data:
+  ocr_data:
+  settings_data:
+  db_data:
+
+networks:
+  backend_net:
+    driver: bridge
+ 
