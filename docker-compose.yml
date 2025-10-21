@@ -4,6 +4,8 @@ services:
     container_name: user_service
     env_file:
       - ./micro_service_user/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_user:/app
       - user_data:/app/logs
@@ -19,6 +21,8 @@ services:
     container_name: vehicle_service
     env_file:
       - ./micro_service_vehicle/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_vehicle:/app
       - vehicle_data:/app/logs
@@ -34,6 +38,8 @@ services:
     container_name: appointment_service
     env_file:
       - ./micro_service_appointment/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_appointment:/app
       - appointment_data:/app/logs
@@ -49,6 +55,8 @@ services:
     container_name: inspection_service
     env_file:
       - ./micro_service_inspection/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_inspection:/app
       - inspection_data:/app/logs
@@ -64,6 +72,8 @@ services:
     container_name: defect_service
     env_file:
       - ./micro_service_defect/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_defect:/app
       - defect_data:/app/logs
@@ -79,6 +89,8 @@ services:
     container_name: certificate_service
     env_file:
       - ./micro_service_certificate/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_certificate:/app
       - certificate_data:/app/logs
@@ -94,6 +106,8 @@ services:
     container_name: payment_service
     env_file:
       - ./micro_service_payment/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_payment:/app
       - payment_data:/app/logs
@@ -109,6 +123,8 @@ services:
     container_name: chat_service
     env_file:
       - ./micro_service_chat/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_chat:/app
       - chat_data:/app/logs
@@ -124,6 +140,8 @@ services:
     container_name: ocr_service
     env_file:
       - ./micro_service_ocr/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_ocr:/app
       - ocr_data:/app/logs
@@ -139,6 +157,8 @@ services:
     container_name: settings_service
     env_file:
       - ./micro_service_settings/.env
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
     volumes:
       - ./micro_service_settings:/app
       - settings_data:/app/logs
@@ -151,7 +171,7 @@ services:
 
   db:
     image: postgres:15
-    container_name: db_service
+    
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -159,7 +179,7 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"
     networks:
       - backend_net
 
