@@ -1,0 +1,92 @@
+/* Styles spécifiques pour corriger les problèmes d'interface */
+
+/* Correction des boutons */
+button[type="button"],
+button[type="submit"],
+button:not([type]) {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.375rem !important;
+  font-weight: 500 !important;
+  transition: background-color 0.2s !important;
+  cursor: pointer !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  line-height: 1.5rem !important;
+  width: 100% !important;
+  margin-top: 1rem !important;
+}
+
+button[type="button"]:hover,
+button[type="submit"]:hover,
+button:not([type]):hover {
+  background-color: var(--primary/0.9) !important;
+}
+
+button[type="button"]:disabled,
+button[type="submit"]:disabled,
+button:not([type]):disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* Style spécifique pour le bouton Continue */
+.w-full {
+  width: 100% !important;
+}
+
+/* Style pour le bouton de retour */
+.bg-transparent {
+  background-color: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.bg-transparent:hover {
+  background-color: var(--accent) !important;
+}
+
+/* Assurer que le texte est visible */
+.text-foreground {
+  color: var(--foreground) !important;
+}
+
+/* Correction de l'espacement des champs de formulaire */
+.space-y-4 > * + * {
+  margin-top: 1rem !important;
+}
+
+/* Correction de la largeur des champs de formulaire */
+.w-full {
+  width: 100% !important;
+}
+
+/* Correction de la visibilité des étiquettes */
+label {
+  display: block !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--foreground) !important;
+  font-weight: 500 !important;
+}
+
+/* Correctif spécifique pour les certificats */
+.certificate-actions {
+  box-sizing: border-box;
+}
+
+.certificate-actions button {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0.5rem !important;
+}
+
+.certificate-actions .flex {
+  flex: none !important;
+}

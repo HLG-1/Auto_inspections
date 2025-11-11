@@ -2,6 +2,10 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import "./components.css"
+import "./shadcn.css"
+import "./fix-styles.css"
+import "./button-fix.css"
 import { AuthProvider } from "@/lib/auth-context"
 
 const inter = Inter({
@@ -12,7 +16,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "CTO84 - Centre de Contrôle Technique",
   description: "Système professionnel de gestion de contrôle technique automobile",
-    generator: 'v0.app'
+  generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -22,7 +26,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
-      <body>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <body className="bg-background text-foreground">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

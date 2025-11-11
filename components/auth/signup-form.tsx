@@ -13,9 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { AlertCircle } from "lucide-react"
 
 export function SignupForm() {
+  const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [name, setName] = useState("")
   const [role, setRole] = useState<"client" | "technician">("client")
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -28,10 +28,11 @@ export function SignupForm() {
     setIsLoading(true)
 
     try {
-      await signup(email, password, name, role)
+      await signup(username, email, password, role)
       router.push("/dashboard")
     } catch (err) {
-      setError("Failed to create account. Please try again.")
+      const message = err instanceof Error ? err.message : "Failed to create account. Please try again."
+      setError(message)
     } finally {
       setIsLoading(false)
     }
@@ -53,13 +54,13 @@ export function SignupForm() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
+            <Label htmlFor="username">Nom d'utilisateur</Label>
             <Input
-              id="name"
+              id="username"
               type="text"
-              placeholder="John Doe"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              placeholder="votre-nom-utilisateur"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
@@ -69,7 +70,7 @@ export function SignupForm() {
             <Input
               id="email"
               type="email"
-              placeholder="you@example.com"
+              placeholder="votre@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -77,7 +78,7 @@ export function SignupForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Mot de passe</Label>
             <Input
               id="password"
               type="password"
@@ -90,26 +91,26 @@ export function SignupForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="role">Account Type</Label>
+            <Label htmlFor="role">Type de compte</Label>
             <Select value={role} onValueChange={(value: "client" | "technician") => setRole(value)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="client">Client</SelectItem>
-                <SelectItem value="technician">Technician</SelectItem>
+                <SelectItem value="technician">Technicien</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Creating account..." : "Create Account"}
+            {isLoading ? "Création du compte..." : "Créer un compte"}
           </Button>
 
           <div className="text-center text-sm text-muted-foreground">
-            Already have an account?{" "}
+            Vous avez déjà un compte ?{" "}
             <a href="/login" className="text-primary hover:underline">
-              Sign in
+              Se connecter
             </a>
           </div>
         </form>

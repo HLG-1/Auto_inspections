@@ -1,27 +1,68 @@
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
+import { prisma } from "@/lib/db"
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const { email, password, name, role } = await request.json()
+    console.log("📨 [AUTH/SIGNUP] Requête reçue")
 
-    // TODO: Replace with actual database insertion and password hashing
-    // Mock signup for now
-    if (email && password && name) {
-      const user = {
-        id: Date.now().toString(),
-        email,
-        name,
-        role: role || "client",
-        createdAt: new Date(),
-      }
+    const body = await request.json()
+    console.log("📦 [AUTH/SIGNUP] Données:", {
+      username: body.username,
+      email: body.email,
+    })
 
-      const token = "mock-jwt-token-" + Date.now()
+    const { username, email, password, role = "user" } = body
 
-      return NextResponse.json({ user, token })
+    // Validation
+    if (!username || !email || !password) {
+      console.error("❌ [AUTH/SIGNUP] Champs manquants")
+      return NextResponse.json(
+        { error: "Username, email et password sont obligatoires" },
+        { status: 400 }
+      )
     }
 
-    return NextResponse.json({ error: "Invalid data" }, { status: 400 })
+    // Vérifier l'utilisateur existant
+    const existingUser = await prisma.user.findUnique({
+      where: { username },
+    })
+
+    if (existingUser) {
+      console.error("❌ [AUTH/SIGNUP] Utilisateur existe déjà")
+      return NextResponse.json(
+        { error: "Cet utilisateur existe déjà" },
+        { status: 409 }
+      )
+    }
+
+    // Créer l'utilisateur
+    const user = await prisma.user.create({
+      data: {
+        username,
+        email,
+        password,
+        role,
+      },
+    })
+
+    console.log("✅ [AUTH/SIGNUP] Utilisateur créé:", user.id)
+
+    return NextResponse.json(
+      {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+      },
+      { status: 201 }
+    )
   } catch (error) {
-    return NextResponse.json({ error: "Signup failed" }, { status: 500 })
+    const errorMsg = error instanceof Error ? error.message : "Erreur inconnue"
+    console.error("❌ [AUTH/SIGNUP] Erreur:", errorMsg)
+    console.error("❌ [AUTH/SIGNUP] Stack:", error)
+
+    return NextResponse.json(
+      { error: errorMsg },
+      { status: 500 }
+    )
   }
 }

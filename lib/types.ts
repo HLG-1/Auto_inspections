@@ -1,14 +1,15 @@
 // Core type definitions for the inspection center system
 
-export type UserRole = "client" | "technician" | "admin"
+export type UserRole = "client" | "technician" | "admin" | "inspector"
 
 export interface User {
-  id: string
-  email: string
-  name: string
+  id: number
+  username: string
   role: UserRole
+  email?: string
+  name?: string
   phone?: string
-  createdAt: Date
+  createdAt?: Date
 }
 
 export interface Vehicle {

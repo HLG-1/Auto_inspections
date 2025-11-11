@@ -1,0 +1,10 @@
+fastapi==0.121.1
+uvicorn==0.27.0
+sqlalchemy==2.0.44
+psycopg2-binary==2.9.9
+passlib[bcrypt]
+python-jose[cryptography]
+bcrypt<4
+python-multipart
+email-validator
+python-dotenv

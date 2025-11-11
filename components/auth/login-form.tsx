@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AlertCircle } from "lucide-react"
 
 export function LoginForm() {
-  const [email, setEmail] = useState("")
+  const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -25,10 +25,10 @@ export function LoginForm() {
     setIsLoading(true)
 
     try {
-      await login(email, password)
+      await login(username, password)
       router.push("/dashboard")
     } catch (err) {
-      setError("Invalid email or password")
+      setError("Invalid username or password")
     } finally {
       setIsLoading(false)
     }
@@ -50,13 +50,13 @@ export function LoginForm() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="username">Username</Label>
             <Input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              id="username"
+              type="text"
+              placeholder="your-username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>

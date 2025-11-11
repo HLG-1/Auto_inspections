@@ -1,202 +1,161 @@
+version: '3.8'
+
 services:
+  # Application Next.js
+  web:
+    build: .
+    container_name: auto_inspection_web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app_network
+
+  # Base de données PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: auto_inspection_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=auto_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app_network
+
+  # Interface d'administration pour PostgreSQL
+  adminer:
+    image: adminer
+    container_name: auto_inspection_adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  # Service utilisateur
   user_service:
     build: ./micro_service_user
     container_name: user_service
     env_file:
       - ./micro_service_user/.env
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
     volumes:
       - ./micro_service_user:/app
+      - ./shared:/app/shared
       - user_data:/app/logs
     ports:
       - "8000:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
-      - backend_net
+      - app_network
 
+  # Service véhicule
   vehicle_service:
     build: ./micro_service_vehicle
     container_name: vehicle_service
     env_file:
       - ./micro_service_vehicle/.env
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
     volumes:
       - ./micro_service_vehicle:/app
+      - ./shared:/app/shared
       - vehicle_data:/app/logs
     ports:
       - "8001:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
-      - backend_net
+      - app_network
 
+  # Service rendez-vous
   appointment_service:
     build: ./micro_service_appointment
     container_name: appointment_service
     env_file:
       - ./micro_service_appointment/.env
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
     volumes:
       - ./micro_service_appointment:/app
+      - ./shared:/app/shared
       - appointment_data:/app/logs
     ports:
       - "8002:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
-      - backend_net
+      - app_network
 
+  # Service inspection
   inspection_service:
     build: ./micro_service_inspection
     container_name: inspection_service
     env_file:
       - ./micro_service_inspection/.env
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
     volumes:
       - ./micro_service_inspection:/app
+      - ./shared:/app/shared
       - inspection_data:/app/logs
     ports:
       - "8003:8000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
-      - backend_net
+      - app_network
 
-  defect_service:
-    build: ./micro_service_defect
-    container_name: defect_service
-    env_file:
-      - ./micro_service_defect/.env
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
-    volumes:
-      - ./micro_service_defect:/app
-      - defect_data:/app/logs
-    ports:
-      - "8004:8000"
-    depends_on:
-      - db
-    networks:
-      - backend_net
-
-  certificate_service:
-    build: ./micro_service_certificate
-    container_name: certificate_service
-    env_file:
-      - ./micro_service_certificate/.env
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
-    volumes:
-      - ./micro_service_certificate:/app
-      - certificate_data:/app/logs
-    ports:
-      - "8005:8000"
-    depends_on:
-      - db
-    networks:
-      - backend_net
-
-  payment_service:
-    build: ./micro_service_payment
-    container_name: payment_service
-    env_file:
-      - ./micro_service_payment/.env
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
-    volumes:
-      - ./micro_service_payment:/app
-      - payment_data:/app/logs
-    ports:
-      - "8006:8000"
-    depends_on:
-      - db
-    networks:
-      - backend_net
-
-  chat_service:
-    build: ./micro_service_chat
-    container_name: chat_service
-    env_file:
-      - ./micro_service_chat/.env
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
-    volumes:
-      - ./micro_service_chat:/app
-      - chat_data:/app/logs
-    ports:
-      - "8007:8000"
-    depends_on:
-      - db
-    networks:
-      - backend_net
-
+  # Service OCR
   ocr_service:
     build: ./micro_service_ocr
     container_name: ocr_service
-    env_file:
-      - ./micro_service_ocr/.env
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/auto_db
     volumes:
       - ./micro_service_ocr:/app
+      - ./shared:/app/shared
       - ocr_data:/app/logs
     ports:
-      - "8008:8000"
+      - "8008:8008"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
-      - backend_net
+      - app_network
 
-  settings_service:
-    build: ./micro_service_settings
-    container_name: settings_service
-    env_file:
-      - ./micro_service_settings/.env
-    environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/main_db
-    volumes:
-      - ./micro_service_settings:/app
-      - settings_data:/app/logs
-    ports:
-      - "8009:8000"
-    depends_on:
-      - db
-    networks:
-      - backend_net
+# Réseau pour la communication entre les services
+networks:
+  app_network:
+    driver: bridge
 
-  db:
-    image: postgres:15
-    
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: main_db
-    volumes:
-      - db_data:/var/lib/postgresql/data
-    ports:
-      - "5433:5432"
-    networks:
-      - backend_net
-
+# Volumes pour la persistance des données
 volumes:
+  postgres_data:
   user_data:
   vehicle_data:
   appointment_data:
   inspection_data:
-  defect_data:
-  certificate_data:
-  payment_data:
-  chat_data:
   ocr_data:
-  settings_data:
-  db_data:
-
-networks:
-  backend_net:
-    driver: bridge
- 

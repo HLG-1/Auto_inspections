@@ -1,13 +1,30 @@
 FROM python:3.11-slim
 WORKDIR /app
+
+# Installer les dépendances système nécessaires
+RUN apt-get update && apt-get install -y \
+    libgl1 \
+    libglib2.0-0 \
+    poppler-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Installer pip et les dépendances Python de base
+RUN python -m pip install --upgrade pip
+
+# Copier d'abord les fichiers de configuration
+COPY requirements.txt* ./
+
+# Installer les dépendances Python de base (sans PyTorch/EasyOCR pour accélérer le build)
+RUN pip install --no-cache-dir --retries 5 --timeout 120 \
+      fastapi uvicorn sqlalchemy psycopg2-binary requests pillow pdf2image || true
+
+# Copier le reste des fichiers
 COPY . .
-# Install CPU-only PyTorch wheels to avoid downloading large CUDA dependencies.
-# Use headless OpenCV and increase pip timeout/retries to reduce timeout errors.
-RUN python -m pip install --upgrade pip && \
-    pip install --no-cache-dir --retries 5 --timeout 120 \
-      --extra-index-url https://download.pytorch.org/whl/cpu \
-      torch==2.4.1+cpu torchvision==0.19.1+cpu && \
-    pip install --no-cache-dir --retries 5 --timeout 120 \
-      fastapi uvicorn sqlalchemy psycopg2-binary easyocr opencv-python-headless
-EXPOSE 8000
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# Rendre le script d'entrée exécutable
+RUN chmod +x entrypoint.sh
+
+EXPOSE 8008
+
+# Utiliser le script d'entrée qui installera PyTorch/EasyOCR si nécessaire
+ENTRYPOINT ["/bin/bash", "/app/entrypoint.sh"]

@@ -1,0 +1,113 @@
+/* Styles spécifiques pour les composants Shadcn/ui */
+
+/* Correction des sélecteurs */
+.select-content {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  z-index: 1000 !important;
+}
+
+.select-item {
+  color: var(--foreground) !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.select-item[data-highlighted] {
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+
+/* Correction du bouton de déclenchement du sélecteur */
+.select-trigger {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Correction du calendrier */
+.calendar {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  color: var(--foreground) !important;
+}
+
+.calendar-day {
+  color: var(--foreground) !important;
+}
+
+.calendar-day:hover {
+  background-color: var(--accent) !important;
+}
+
+.calendar-day[data-selected] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* Correction des popovers */
+.popover-content {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  z-index: 1000 !important;
+}
+
+/* Correction des cartes */
+.card {
+  background-color: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--card-foreground) !important;
+}
+
+/* Correction des champs de formulaire */
+.input {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Correction des boutons */
+.button {
+  color: var(--foreground) !important;
+}
+
+.button[data-variant="default"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.button[data-variant="outline"] {
+  background-color: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Correction des étiquettes */
+.label {
+  color: var(--foreground) !important;
+}
+
+/* Correction des zones de texte */
+.textarea {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Correction des éléments de formulaire en mode sombre */
+.dark .select-trigger,
+.dark .input,
+.dark .textarea {
+  background-color: var(--background) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Correction des icônes dans les boutons */
+.button svg {
+  color: currentColor !important;
+}

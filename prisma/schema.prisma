@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  username  String  @unique
+  email     String?
+  password  String?
+  role      String  @default("user")
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Payment {
+  id            Int     @id @default(autoincrement())
+  user_id       Int
+  appointment_id Int?   // Lien vers le rendez-vous
+  amount        Float?
+  status        String? // pending, completed, failed, refunded
+  stripe_id     String? // ID de transaction Stripe (si utilisé)
+  paid_at       DateTime? // Date de paiement
+  payment_method String? // card, paypal, bank
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@index([user_id])
+  @@index([appointment_id])
+}
+
+model Appointment {
+  id                Int     @id @default(autoincrement())
+  user_id           Int
+  vehicle_id        Int
+  vehicle_name      String? // Nom du véhicule (Toyota Camry, etc.)
+  inspection_type   String? // Type d'inspection (periodic, pre-purchase, post-repair)
+  appointment_date  DateTime
+  appointment_time  String
+  notes             String?
+  status            Int     @default(0)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@index([user_id])
+  @@index([vehicle_id])
+}
+
+model Message {
+  id            Int     @id @default(autoincrement())
+  conversation_id Int
+  sender_id     Int
+  content       String
+  created_at    DateTime @default(now())
+}
+
+model Conversation {
+  id        Int     @id @default(autoincrement())
+  user_id   Int
+  created_at DateTime @default(now())
+}
+
+model Notification {
+  id        Int     @id @default(autoincrement())
+  user_id   Int
+  message   String
+  read      Boolean @default(false)
+  created_at DateTime @default(now())
+}
+
+model Inspection {
+  id                Int     @id @default(autoincrement())
+  appointment_id    Int
+  user_id           Int
+  vehicle_name      String?
+  inspection_data   String? // JSON string contenant les résultats de l'inspection
+  item_statuses     String? // JSON string contenant les statuts de chaque item
+  overall_result    String? // pass, fail, conditional
+  notes             String?
+  inspector_id      Int?
+  inspected_at      DateTime @default(now())
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  // Relation avec les défauts
+  defects           Defect[]
+
+  @@index([appointment_id])
+  @@index([user_id])
+}
+
+model Defect {
+  id                Int     @id @default(autoincrement())
+  inspection_id    Int
+  category          String  // Catégorie du défaut (Brakes, Lights, Tires, etc.)
+  severity          String  // minor, major, critical
+  description       String  // Description détaillée du défaut
+  location         String  // Localisation du défaut (ex: Front left wheel)
+  image_url        String? // URL de la photo du défaut (optionnel)
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relation avec l'inspection
+  inspection       Inspection @relation(fields: [inspection_id], references: [id], onDelete: Cascade)
+
+  @@index([inspection_id])
+}
+
+model Certificate {
+  id                Int     @id @default(autoincrement())
+  inspection_id     Int
+  user_id           Int
+  appointment_id    Int
+  certificate_number String @unique
+  vehicle_name      String?
+  issue_date        DateTime
+  expiry_date       DateTime
+  result            String // pass, fail, conditional
+  status            String @default("valid") // valid, expired, revoked
+  pdf_url           String?
+  inspection_data   String? // JSON string contenant les données complètes de l'inspection
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@index([inspection_id])
+  @@index([user_id])
+  @@index([appointment_id])
+}

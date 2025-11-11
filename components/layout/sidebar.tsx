@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/auth-context"
 import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { LayoutDashboard, Calendar, Car, FileText, ClipboardCheck, Users, LogOut, MessageSquare } from "lucide-react"
+import { LayoutDashboard, Calendar, FileText, ClipboardCheck, Users, LogOut, MessageSquare, CreditCard } from "lucide-react"
 
 export function Sidebar() {
   const { user, logout } = useAuth()
@@ -19,13 +19,14 @@ export function Sidebar() {
   const clientLinks = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/appointments", label: "Appointments", icon: Calendar },
-    { href: "/vehicles", label: "My Vehicles", icon: Car },
     { href: "/certificates", label: "Certificates", icon: FileText },
+    { href: "/payment", label: "Payment", icon: CreditCard },
   ]
 
   const technicianLinks = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/inspections", label: "Inspections", icon: ClipboardCheck },
+    { href: "/certificates", label: "Certificates", icon: FileText },
     { href: "/schedule", label: "Schedule", icon: Calendar },
   ]
 
@@ -37,7 +38,9 @@ export function Sidebar() {
     { href: "/reports", label: "Reports", icon: FileText },
   ]
 
-  const links = user?.role === "admin" ? adminLinks : user?.role === "technician" ? technicianLinks : clientLinks
+  // Mapper "inspector" à "technician" pour la compatibilité
+  const userRole = user?.role === "inspector" ? "technician" : user?.role
+  const links = userRole === "admin" ? adminLinks : userRole === "technician" ? technicianLinks : clientLinks
 
   return (
     <div className="flex h-screen w-64 flex-col border-r bg-card">
@@ -67,18 +70,21 @@ export function Sidebar() {
           )
         })}
 
-        <a
-          href="/chat"
-          className={cn(
-            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-            pathname === "/chat"
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-          )}
-        >
-          <MessageSquare className="h-5 w-5" />
-          Support Chat
-        </a>
+        {/* Ne pas afficher Support Chat pour les techniciens */}
+        {userRole !== "technician" && (
+          <a
+            href="/chat"
+            className={cn(
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              pathname === "/chat"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+            )}
+          >
+            <MessageSquare className="h-5 w-5" />
+            Support Chat
+          </a>
+        )}
       </nav>
 
       <div className="border-t p-4">

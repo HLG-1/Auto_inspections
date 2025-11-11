@@ -32,7 +32,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.username == payload.username).first()
     if not user or not bcrypt.verify(payload.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Invalid credentials")
-    token = create_access_token({"sub": user.username, "role": user.role})
+    token = create_access_token({"sub": user.username, "role": user.role, "id": user.id})
     return TokenResponse(access_token=token)
 
 @router.post("/", response_model=UserRead, status_code=status.HTTP_201_CREATED)

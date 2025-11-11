@@ -1,12 +1,13 @@
-from sqlalchemy import Column, Integer, String  # remove ForeignKey import
-from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
+from sqlalchemy import Column, Integer, String
+from shared.database import Base
 
 class Vehicle(Base):
     __tablename__ = "vehicles"
+    __table_args__ = {'schema': 'vehicles'}
+    __mapper_args__ = {'eager_defaults': True}
+    
     id = Column(Integer, primary_key=True)
-    user_id = Column(Integer)  # was ForeignKey("users.id")
+    user_id = Column(Integer)
     plate_number = Column(String, unique=True)
     make = Column(String)
     model = Column(String)

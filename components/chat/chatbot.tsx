@@ -19,8 +19,7 @@ export function Chatbot() {
     {
       id: "1",
       role: "assistant",
-      content:
-        "Hello! I'm your inspection center assistant. How can I help you today? You can ask me about booking appointments, inspection types, pricing, or any other questions.",
+      content: "Bonjour ! Je suis votre assistant du centre d'inspection. Comment puis-je vous aider aujourd'hui ?",
       timestamp: new Date(),
     },
   ])
@@ -35,10 +34,10 @@ export function Chatbot() {
   }, [messages])
 
   const quickReplies = [
-    "How do I book an appointment?",
-    "What types of inspections do you offer?",
-    "How much does an inspection cost?",
-    "How long does an inspection take?",
+    "Prendre rendez-vous",
+    "Types d'inspection",
+    "Tarifs",
+    "Durée inspection",
   ]
 
   const handleSend = async (message?: string) => {
@@ -56,8 +55,6 @@ export function Chatbot() {
     setInput("")
     setIsTyping(true)
 
-    // TODO: Integrate with actual chatbot API (Rasa, Dialogflow, or AI SDK)
-    // Mock response
     await new Promise((resolve) => setTimeout(resolve, 1000))
 
     const botResponse = getBotResponse(messageText)
@@ -75,111 +72,124 @@ export function Chatbot() {
   const getBotResponse = (userMessage: string): string => {
     const lowerMessage = userMessage.toLowerCase()
 
-    if (lowerMessage.includes("book") || lowerMessage.includes("appointment")) {
-      return "To book an appointment, click on 'Book Appointment' in your dashboard or navigate to the Appointments section. You'll need to select your vehicle, choose an inspection type, and pick a date and time slot."
+    if (lowerMessage.includes("rendez") || lowerMessage.includes("book")) {
+      return "Pour réserver un rendez-vous, cliquez sur 'Réserver' dans votre tableau de bord. Vous devrez sélectionner votre véhicule, le type d'inspection et la date souhaitée."
     }
 
     if (lowerMessage.includes("type") || lowerMessage.includes("inspection")) {
-      return "We offer three types of inspections:\n\n1. Periodic Inspection - Regular vehicle safety check\n2. Pre-Purchase Inspection - Before buying a used vehicle\n3. Post-Repair Inspection - After major repairs\n\nEach inspection includes a comprehensive check of all major systems."
+      return "Nous proposons 3 types d'inspections :\n\n• Inspection périodique - Contrôle de sécurité régulier\n• Inspection pré-achat - Avant l'achat d'un véhicule d'occasion\n• Inspection post-réparation - Après des réparations majeures"
     }
 
-    if (lowerMessage.includes("cost") || lowerMessage.includes("price") || lowerMessage.includes("much")) {
-      return "Our standard inspection fee is $100. This includes a complete vehicle inspection, detailed report, and official certificate valid for one year. Payment can be made online via credit card, PayPal, or bank transfer."
+    if (lowerMessage.includes("tarif") || lowerMessage.includes("prix") || lowerMessage.includes("coût")) {
+      return "Notre tarif standard est de 100€. Cela comprend l'inspection complète, le rapport détaillé et le certificat officiel valable 1 an."
     }
 
-    if (lowerMessage.includes("long") || lowerMessage.includes("time") || lowerMessage.includes("duration")) {
-      return "A typical inspection takes approximately 45 minutes to 1 hour. This includes the complete vehicle check, documentation, and certificate generation. We recommend arriving 10 minutes before your scheduled time."
+    if (lowerMessage.includes("durée") || lowerMessage.includes("temps") || lowerMessage.includes("long")) {
+      return "Une inspection prend environ 45 minutes à 1 heure. Nous vous recommandons d'arriver 10 minutes avant l'heure prévue."
     }
 
-    if (lowerMessage.includes("certificate") || lowerMessage.includes("report")) {
-      return "After your inspection is complete, you'll receive:\n\n1. Digital certificate (valid for 1 year)\n2. Detailed inspection report\n3. Photos of any defects found\n\nYou can download these from your dashboard anytime."
-    }
-
-    if (lowerMessage.includes("cancel") || lowerMessage.includes("reschedule")) {
-      return "You can cancel or reschedule your appointment up to 24 hours before the scheduled time. Go to your Appointments page, select the appointment, and choose 'Cancel' or 'Reschedule'. No fees apply for changes made 24+ hours in advance."
-    }
-
-    return "I'm here to help! You can ask me about:\n\n• Booking appointments\n• Inspection types and pricing\n• Certificate information\n• Cancellation policies\n• General questions\n\nWhat would you like to know?"
+    return "Je suis là pour vous aider ! Posez-moi vos questions sur les rendez-vous, les types d'inspection, les tarifs ou toute autre information."
   }
 
   return (
-    <Card className="h-[600px] flex flex-col">
-      <CardHeader className="border-b">
-        <CardTitle className="flex items-center gap-2">
-          <Bot className="h-5 w-5 text-primary" />
-          Support Assistant
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col p-0">
-        <ScrollArea className="flex-1 p-4" ref={scrollRef}>
-          <div className="space-y-4">
-            {messages.map((message) => (
-              <div key={message.id} className={`flex gap-3 ${message.role === "user" ? "justify-end" : ""}`}>
-                {message.role === "assistant" && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <Bot className="h-5 w-5 text-primary" />
+    <div className="chatbot-wrapper !flex !items-center !justify-center !min-h-screen !bg-gradient-to-br !from-slate-50 !to-slate-100 !p-4">
+      <Card className="!w-full !max-w-2xl !h-[700px] !flex !flex-col !shadow-2xl !overflow-hidden">
+        <CardHeader className="!border-b !bg-gradient-to-r !from-red-600 !to-red-700 !text-white !flex-shrink-0">
+          <CardTitle className="!flex !items-center !gap-3">
+            <div className="!p-2 !bg-white/20 !rounded-lg">
+              <Bot className="!h-6 !w-6" />
+            </div>
+            <div>
+              <div className="!text-lg !font-semibold">Assistant Centre d'Inspection</div>
+              <div className="!text-xs !font-normal !opacity-90">En ligne - Répond en quelques secondes</div>
+            </div>
+          </CardTitle>
+        </CardHeader>
+
+        <div className="!flex-1 !flex !flex-col !overflow-hidden !min-h-0">
+          <ScrollArea className="!flex-1 !p-6 !overflow-y-auto" ref={scrollRef}>
+            <div className="!space-y-6">
+              {messages.map((message) => (
+                <div key={message.id} className={`!flex !gap-3 ${message.role === "user" ? "!justify-end" : "!justify-start"}`}>
+                  {message.role === "assistant" && (
+                    <div className="!flex !h-10 !w-10 !shrink-0 !items-center !justify-center !rounded-full !bg-red-100">
+                      <Bot className="!h-5 !w-5 !text-red-600" />
+                    </div>
+                  )}
+                  <div className={`!flex !flex-col ${message.role === "user" ? "!items-end" : "!items-start"}`}>
+                    <div
+                      className={`!rounded-2xl !px-5 !py-3 !max-w-md !shadow-sm ${
+                        message.role === "user" 
+                          ? "!bg-red-600 !text-white !rounded-tr-sm" 
+                          : "!bg-slate-900 !text-white !border !border-slate-700 !rounded-tl-sm"
+                      }`}
+                    >
+                      <p className="!text-sm !leading-relaxed !whitespace-pre-line">{message.content}</p>
+                    </div>
+                    <p className="!text-xs !text-slate-400 !mt-1 !px-2">
+                      {message.timestamp.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                    </p>
                   </div>
-                )}
-                <div
-                  className={`rounded-lg px-4 py-2 max-w-[80%] ${
-                    message.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted"
-                  }`}
+                  {message.role === "user" && (
+                    <div className="!flex !h-10 !w-10 !shrink-0 !items-center !justify-center !rounded-full !bg-slate-700">
+                      <User className="!h-5 !w-5 !text-white" />
+                    </div>
+                  )}
+                </div>
+              ))}
+              {isTyping && (
+                <div className="!flex !gap-3">
+                  <div className="!flex !h-10 !w-10 !shrink-0 !items-center !justify-center !rounded-full !bg-red-100">
+                    <Bot className="!h-5 !w-5 !text-red-600" />
+                  </div>
+                  <div className="!rounded-2xl !rounded-tl-sm !px-5 !py-3 !bg-slate-900 !text-white !border !border-slate-700 !shadow-sm">
+                    <div className="!flex !gap-1.5">
+                      <div className="!h-2.5 !w-2.5 !rounded-full !bg-slate-400 !animate-bounce" />
+                      <div className="!h-2.5 !w-2.5 !rounded-full !bg-slate-400 !animate-bounce [animation-delay:0.2s]" />
+                      <div className="!h-2.5 !w-2.5 !rounded-full !bg-slate-400 !animate-bounce [animation-delay:0.4s]" />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+
+          <div className="!border-t !border-slate-200 !bg-slate-50 !px-4 !py-2 !flex-shrink-0">
+            <div className="!flex !flex-wrap !gap-2 !justify-center">
+              {quickReplies.map((reply) => (
+                <Button
+                  key={reply}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleSend(reply)}
+                  className="!rounded-full !text-xs !bg-white !text-slate-700 !border-slate-300 hover:!bg-red-50 hover:!text-red-600 hover:!border-red-400 !transition-all !px-3 !py-1.5 !font-normal !shadow-sm"
                 >
-                  <p className="text-sm whitespace-pre-line">{message.content}</p>
-                  <p className="text-xs mt-1 opacity-70">{message.timestamp.toLocaleTimeString()}</p>
-                </div>
-                {message.role === "user" && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary">
-                    <User className="h-5 w-5 text-primary-foreground" />
-                  </div>
-                )}
-              </div>
-            ))}
-            {isTyping && (
-              <div className="flex gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <Bot className="h-5 w-5 text-primary" />
-                </div>
-                <div className="rounded-lg px-4 py-2 bg-muted">
-                  <div className="flex gap-1">
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground animate-bounce" />
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground animate-bounce [animation-delay:0.2s]" />
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground animate-bounce [animation-delay:0.4s]" />
-                  </div>
-                </div>
-              </div>
-            )}
+                  {reply}
+                </Button>
+              ))}
+            </div>
           </div>
-        </ScrollArea>
 
-        <div className="border-t p-4 space-y-3">
-          <div className="flex flex-wrap gap-2">
-            {quickReplies.map((reply) => (
-              <Button
-                key={reply}
-                variant="outline"
-                size="sm"
-                onClick={() => handleSend(reply)}
-                className="text-xs bg-transparent"
+          <div className="!border-t !bg-white !p-4 !flex-shrink-0">
+            <div className="!flex !gap-3 !items-center">
+              <Input
+                placeholder="Tapez votre message..."
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyPress={(e) => e.key === "Enter" && handleSend()}
+                className="!flex-1 !rounded-full !border-slate-300 focus:!border-red-500 focus:!ring-2 focus:!ring-red-200 !px-5 !h-12 !bg-white"
+              />
+              <Button 
+                onClick={() => handleSend()} 
+                disabled={!input.trim()}
+                className="!rounded-full !h-12 !w-12 !p-0 !bg-red-600 hover:!bg-red-700 disabled:!opacity-50 !flex-shrink-0"
               >
-                {reply}
+                <Send className="!h-5 !w-5" />
               </Button>
-            ))}
-          </div>
-
-          <div className="flex gap-2">
-            <Input
-              placeholder="Type your message..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleSend()}
-            />
-            <Button onClick={() => handleSend()} disabled={!input.trim()}>
-              <Send className="h-4 w-4" />
-            </Button>
+            </div>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </Card>
+    </div>
   )
 }

@@ -1,0 +1,43 @@
+/* Isolation complète du chatbot */
+.chatbot-wrapper,
+.chatbot-wrapper * {
+  all: revert;
+}
+
+/* Style pour le conteneur des boutons - N'affecte PAS le chatbot */
+.button-container:not(.chatbot-wrapper):not(.chatbot-wrapper *) {
+  display: flex;
+  gap: 1rem; /* Espacement entre les boutons */
+  width: 100%;
+  padding: 1rem 0;
+}
+
+/* Style pour les boutons - N'affecte PAS le chatbot */
+.button-container:not(.chatbot-wrapper):not(.chatbot-wrapper *) button {
+  flex: 1; /* Chaque bouton prend une part égale de l'espace */
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Style spécifique pour le bouton Back */
+.button-container:not(.chatbot-wrapper):not(.chatbot-wrapper *) button:first-child {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+/* Style spécifique pour le bouton Continue */
+.button-container:not(.chatbot-wrapper):not(.chatbot-wrapper *) button:last-child {
+  background-color: #3b82f6;
+  color: white;
+  border: 1px solid #3b82f6;
+}
+
+/* Effet de survol */
+.button-container:not(.chatbot-wrapper):not(.chatbot-wrapper *) button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
